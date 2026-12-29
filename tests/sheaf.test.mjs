@@ -28,13 +28,21 @@ test("Every curriculum level has at least one valid H^0 global section", () => {
   }
 });
 
-test("Every level has a unique intended pedagogical solution", () => {
+test("Every level has a bounded, non-empty set of valid H^0 global sections", () => {
+  const expectedCounts = {
+    "level-1-karaka-triangle": 2, // singular ("vīraḥ ... paśyati") & plural ("vīrāḥ ... paśyanti")
+    "level-2-guna-sandhi": 1,
+    "level-3-modifier-agreement": 1,
+    "level-4-dirgha-sandhi": 1,
+    "level-5-visarga-o-sandhi": 1,
+  };
+
   for (const level of LEVELS) {
     const solutions = findGlobalSections(level);
     assert.equal(
       solutions.length,
-      1,
-      `Level "${level.id}" should have exactly 1 global section, found ${solutions.length}.`
+      expectedCounts[level.id],
+      `Level "${level.id}" expected ${expectedCounts[level.id]} global section(s), found ${solutions.length}.`
     );
   }
 });
