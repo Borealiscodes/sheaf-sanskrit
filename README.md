@@ -68,7 +68,7 @@ No `npm install` or build step is required.
 
 ```bash
 # 1. Run the zero-dependency Node.js unit & level-solvability test suite
-node --test tests/sheaf.test.js
+node --test tests/sheaf.test.mjs
 
 # 2. Serve locally with Python (or open index.html directly)
 python3 -m http.server 8080
