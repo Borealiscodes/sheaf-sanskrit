@@ -1,0 +1,593 @@
+/* styles.css
+ * High-contrast, WCAG 2.2 AA/AAA accessible stylesheet for Pāṇini Sheaf.
+ * Prioritizes complex-script Devanagari legibility, non-color-only state cues,
+ * strong keyboard focus indicators, and reduced-motion safety.
+ */
+
+:root {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --border-color: #cbd5e1;
+  --border-strong: #64748b;
+
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #eff6ff;
+
+  --pass-fg: #14532d;
+  --pass-bg: #dcfce7;
+  --pass-stroke: #15803d;
+
+  --tension-fg: #7f1d1d;
+  --tension-bg: #fee2e2;
+  --tension-stroke: #b91c1c;
+
+  --wip-bg: #fef3c7;
+  --wip-fg: #78350f;
+  --wip-border: #f59e0b;
+
+  --focus-ring: #2563eb;
+  --radius: 10px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-deva: "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: #0b1120;
+    --bg-surface: #111827;
+    --bg-subtle: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --border-color: #334155;
+    --border-strong: #94a3b8;
+
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --accent-soft: #172554;
+
+    --pass-fg: #bbf7d0;
+    --pass-bg: #052e16;
+    --pass-stroke: #4ade80;
+
+    --tension-fg: #fecaca;
+    --tension-bg: #450a0a;
+    --tension-stroke: #f87171;
+
+    --wip-bg: #451a03;
+    --wip-fg: #fde68a;
+    --wip-border: #d97706;
+
+    --focus-ring: #93c5fd;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+[lang="sa"] {
+  font-family: var(--font-deva);
+  line-height: 1.75;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  z-index: 100;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Under Construction Banner */
+.banner-wip {
+  background: var(--wip-bg);
+  color: var(--wip-fg);
+  border-bottom: 2px solid var(--wip-border);
+  padding: 0.65rem 1.25rem;
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+/* Header */
+.site-header {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.65rem;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+select,
+.btn {
+  font: inherit;
+  border-radius: 8px;
+  padding: 0.55rem 0.9rem;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.btn {
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn-primary {
+    color: #0f172a;
+  }
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Main Workspace */
+.workspace {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.level-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--bg-surface);
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+}
+
+.level-selector-group,
+.level-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Mission Brief */
+.mission-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.35rem;
+}
+
+.mission-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+}
+
+.category-tag {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.mission-card h2 {
+  margin: 0.2rem 0 0.4rem;
+  font-size: 1.35rem;
+}
+
+.goal-text {
+  margin: 0 0 0.75rem;
+  font-size: 1.03rem;
+}
+
+.hint-drawer summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.hint-drawer p {
+  margin: 0.5rem 0 0;
+  padding: 0.75rem;
+  background: var(--bg-subtle);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+/* Two-Column Puzzle Grid */
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 860px) {
+  .puzzle-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.canvas-panel,
+.stalks-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.65rem;
+}
+
+.panel-header h3 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+.legend {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 18px;
+  height: 4px;
+}
+
+.swatch-pass {
+  background: var(--pass-stroke);
+}
+
+.swatch-tension {
+  border-top: 3px dashed var(--tension-stroke);
+}
+
+/* SVG Graph */
+.svg-wrapper {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.5rem;
+}
+
+#sheaf-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.edge-line {
+  stroke: var(--border-strong);
+  stroke-width: 3;
+  fill: none;
+}
+
+.edge-line.pass {
+  stroke: var(--pass-stroke);
+}
+
+.edge-line.tension {
+  stroke: var(--tension-stroke);
+  stroke-dasharray: 7 5;
+}
+
+.edge-label-pill {
+  fill: var(--bg-surface);
+  stroke: var(--border-color);
+  stroke-width: 1;
+}
+
+.edge-label-text {
+  fill: var(--text-primary);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.vertex-circle {
+  fill: var(--bg-surface);
+  stroke: var(--border-strong);
+  stroke-width: 2.5;
+}
+
+.vertex-circle.assigned {
+  stroke: var(--accent);
+  stroke-width: 3.5;
+}
+
+.vertex-title {
+  fill: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.vertex-value {
+  fill: var(--accent);
+  font-family: var(--font-deva);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+/* Coboundary Diagnostics */
+.coboundary-box h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.98rem;
+}
+
+.diagnostics-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.diag-item {
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  border-left: 4px solid var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.diag-item.pass {
+  background: var(--pass-bg);
+  color: var(--pass-fg);
+  border-left-color: var(--pass-stroke);
+}
+
+.diag-item.tension {
+  background: var(--tension-bg);
+  color: var(--tension-fg);
+  border-left-color: var(--tension-stroke);
+}
+
+/* Stalk Cards */
+.counter-pill {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.stalks-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stalk-fieldset {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border: 1.5px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.stalk-fieldset legend {
+  font-weight: 700;
+  padding: 0 0.4rem;
+  font-size: 1.02rem;
+}
+
+.stalk-role-hint {
+  margin: 0 0 0.65rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.morpheme-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.55rem;
+}
+
+.morpheme-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.2rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.morpheme-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.morpheme-primary {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.morpheme-secondary {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.morpheme-gloss {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* Victory Banner */
+.victory-banner {
+  background: var(--pass-bg);
+  color: var(--pass-fg);
+  border: 2px solid var(--pass-stroke);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+}
+
+.victory-banner.hidden {
+  display: none;
+}
+
+.victory-badge {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  color: var(--pass-fg);
+  border: 1px solid var(--pass-stroke);
+}
+
+.victory-header h3 {
+  margin: 0.45rem 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+.victory-sanskrit {
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin: 0.25rem 0;
+}
+
+.victory-iast {
+  font-size: 1.15rem;
+  font-style: italic;
+  margin: 0.15rem 0;
+}
+
+.victory-translation {
+  font-weight: 700;
+  margin: 0.35rem 0;
+}
+
+.victory-takeaway {
+margin: 0.5rem 0 0;
+font-size: 0.96rem;
+}
+.site-footer {
+max-width: 1120px;
+margin: 1rem auto 2rem;
+padding: 0 1.5rem;
+font-size: 0.88rem;
+color: var(--text-secondary);
+text-align: center;
+}
+.site-footer a {
+color: var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+*,
+*::before,
+*::after {
+transition: none !important;
+animation: none !important;
+scroll-behavior: auto !important;
+}
+}
+
