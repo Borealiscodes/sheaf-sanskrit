@@ -1,0 +1,98 @@
+name: Sheaf Engine, Accessibility CI & GitHub Pages Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  test-and-audit:
+    name: Node Unit Tests & WCAG / Script Hygiene
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Syntax-check ES modules
+        run: |
+          node --check src/sheaf.js
+          node --check src/levels.js
+          node --check src/app.js
+
+      - name: Run zero-dependency cellular sheaf tests
+        run: node --test tests/sheaf.test.mjs
+
+      - name: Verify Devanagari Unicode & WCAG accessibility invariants
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          css = Path("styles.css").read_text(encoding="utf-8")
+          readme = Path("README.md").read_text(encoding="utf-8")
+          levels = Path("src/levels.js").read_text(encoding="utf-8")
+
+          # 1. Script preservation (Devanagari U+0900..U+097F)
+          for label, content in [("README.md", readme), ("index.html", html), ("src/levels.js", levels)]:
+              assert re.search(r"[\u0900-\u097F]", content), f"Missing Devanagari characters in {label}"
+
+          # 2. Semantic HTML & Screen-Reader Landmarks
+          assert 'lang="en"' in html, "Missing document language attribute"
+          assert 'lang="sa"' in html, "Missing Sanskrit lang='sa' attribute in index.html"
+          assert 'class="skip-link"' in html, "Missing keyboard skip-link in index.html"
+          assert "<main" in html, "Missing <main> landmark in index.html"
+          assert 'aria-live="polite"' in html, "Missing polite aria-live diagnostics region"
+          assert 'aria-live="assertive"' in html, "Missing assertive aria-live victory region"
+
+          # 3. Motion & Focus Accessibility in CSS
+          assert "prefers-reduced-motion" in css, "Missing prefers-reduced-motion media query in styles.css"
+          assert ":focus-visible" in css, "Missing :focus-visible keyboard indicator in styles.css"
+
+          print("[OK] All sheaf math, script-preservation, and accessibility checks passed.")
+          PY
+
+      - name: Package static site artifact (excluding tests & workflows)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p _site
+          cp index.html styles.css README.md _site/
+          cp -r src _site/src
+          if [ -f LICENSE ]; then cp LICENSE _site/; fi
+
+      - name: Upload GitHub Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+  deploy-pages:
+    name: Deploy to GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test-and-audit
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
