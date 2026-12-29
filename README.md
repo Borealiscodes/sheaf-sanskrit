@@ -1,10 +1,31 @@
 # 🏗️ Pāṇini Sheaf (`पाणिनि-शीफ़्` / `sheaf-sanskrit`)
 
-> **Status: 🚧 Under Construction (`v0.1.0-alpha`)**  
+> **Status: 🚧 Under Construction (`v0.1.0-alpha` — Paused for Sleep 😴)**  
 > **Maintainer:** Borealis Serenity Hedling ([`@Borealiscodes`](https://github.com) • ORCID: `0009-0004-7968-5707`)  
-> **Companion Directory:** [`Borealiscodes/awesome-sanskrit-fork`](https://github.com)
+> **Companion Directory:** [`Borealiscodes/awesome-sanskrit-fork`](https://github.com)  
+> **Known Issue (`v0.1.0-alpha`):** While the core cellular sheaf engine (`src/sheaf.js`) and all `8/8` Node.js CI tests pass, the live GitHub Pages HTML/SVG frontend currently stalls on `"Loading level..."` (`src/app.js` initialization/DOM wiring bug). Fixing the browser mount is queued for the next session after some sleep!
 
 **An interactive, screen-reader-accessible HTML5 & JavaScript puzzle game that teaches foundational Sanskrit (`संस्कृतम्`) through cellular sheaf theory.**
+
+---
+
+## Repository Layout
+
+```text
+sheaf-sanskrit/
+├── .github/
+│   └── workflows/
+│       └── ci.yml           # Runs `node --test`, WCAG/Devanagari checks & GitHub Pages deploy
+├── index.html               # Accessible semantic UI + interactive SVG sheaf canvas
+├── styles.css               # High-contrast, reduced-motion-safe complex-script styling
+├── src/
+│   ├── sheaf.js             # Pure cellular sheaf engine (0-cells, 1-cells, restriction maps, coboundary)
+│   ├── levels.js            # Progressive Sanskrit levels (Kāraka, Sandhi, Samānādhikaraṇa)
+│   └── app.js               # Interactive SVG renderer, keyboard navigation & ARIA live announcements [⚠ WIP Fix]
+├── tests/
+│   └── sheaf.test.mjs       # Zero-dependency Node (`node:test`) unit & H⁰ solvability suite (8/8 passing)
+└── README.md                # Accessible overview, mathematical-linguistic bridge & roadmap
+```
 
 ---
 
@@ -56,9 +77,10 @@ Visual graph puzzles often exclude keyboard and screen-reader users. `sheaf-sans
 ## Roadmap (`v0.1` → `v0.3`)
 
 - [x] **Core Prototype:** Python CLI proof-of-concept for *Kāraka* triangles and *Guṇa Sandhi* edges
-- [ ] **`v0.1.0` Scaffolding (In Progress):** Pure JS sheaf engine (`src/sheaf.js`), Node test suite (`tests/sheaf.test.js`), and accessible HTML5/SVG interface (`index.html`)
-- [ ] **`v0.2.0` Curriculum Expansion:** All 8 *Vibhakti* cases, consonant *Visarga Sandhi*, and *Dhātu* verb-root transformations
-- [ ] **`v0.3.0` 2-Cell Simplices & Audio:** Triangular `2-cells` for *Samāsa* compounds and Web Speech / phonetic pronunciation playback
+- [x] **`v0.1.0-alpha` Engine & CI:** Pure JS sheaf engine (`src/sheaf.js`), Node test suite (`tests/sheaf.test.mjs`, `8/8` passing), and GitHub Pages CI pipeline
+- [ ] **`v0.1.1` Frontend Canvas Fix (Next Up):** Debug why `src/app.js` stalls on `"Loading level..."` on GitHub Pages so the SVG graph and stalk buttons mount cleanly
+- [ ] **`v0.2.0` Tripartite Morphology & Cases:** All 8 *Vibhakti* cases, *napuṃsakaliṅga* (neuter) & *dvivacana* (dual) invariants, consonant *Visarga Sandhi*, and *Dhātu* verb-root transformations
+- [ ] **`v0.3.0` 2-Cell Simplices & Audio:** Triangular `2-cells` for *Samāsa* compounds (`H¹` cycles) and Web Speech / phonetic pronunciation playback
 
 ---
 
@@ -70,6 +92,6 @@ No `npm install` or build step is required.
 # 1. Run the zero-dependency Node.js unit & level-solvability test suite
 node --test tests/sheaf.test.mjs
 
-# 2. Serve locally with Python (or open index.html directly)
+# 2. Serve locally with Python (ES modules require an HTTP server rather than file://)
 python3 -m http.server 8080
 ```
