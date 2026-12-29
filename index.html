@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pāṇini Sheaf (पाणिनि-शीफ़्) — Cellular Sheaf Sanskrit Puzzle</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to puzzle workspace</a>
+
+  <header class="site-header">
+    <div class="banner-wip" role="status">
+      <span aria-hidden="true">🏗️</span>
+      <strong>Under Construction (v0.1.0-alpha):</strong> Foundational Kāraka &amp; Sandhi sheaf levels are live; 2-cell Samāsa simplices and audio playback are in active development.
+    </div>
+
+    <div class="header-inner">
+      <div>
+        <h1>
+          <span lang="sa">पाणिनि-शीफ़्</span> · Pāṇini Sheaf
+        </h1>
+        <p class="subtitle">
+          A screen-reader-accessible puzzle game teaching Sanskrit (<span lang="sa">संस्कृतम्</span>) grammar and sound-merging through cellular sheaf theory.
+        </p>
+      </div>
+
+      <div class="header-controls">
+        <label for="script-mode" class="visually-hidden">Display script preference</label>
+        <select id="script-mode" aria-label="Display script preference">
+          <option value="both" selected>Devanagari + IAST</option>
+          <option value="devanagari">Devanagari First</option>
+          <option value="iast">IAST Latin First</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="workspace">
+    <!-- Level Navigation Bar -->
+    <nav class="level-nav" aria-label="Puzzle levels">
+      <div class="level-selector-group">
+        <label for="level-select">Select Level:</label>
+        <select id="level-select"></select>
+      </div>
+
+      <div class="level-buttons">
+        <button type="button" id="prev-level-btn" class="btn btn-secondary">← Previous</button>
+        <button type="button" id="reset-level-btn" class="btn btn-secondary">Reset Stalks</button>
+        <button type="button" id="next-level-btn" class="btn btn-primary" disabled>Next Level →</button>
+      </div>
+    </nav>
+
+    <!-- Mission Brief & Pedagogical Hint -->
+    <section class="mission-card" aria-labelledby="level-heading">
+      <div class="mission-meta">
+        <span id="level-badge" class="badge">Level 1</span>
+        <span id="level-category" class="category-tag">Syntax &amp; Case Endings</span>
+      </div>
+      <h2 id="level-heading">Loading level...</h2>
+      <p id="level-goal" class="goal-text"></p>
+
+      <details class="hint-drawer">
+        <summary>Need a Pāṇinian / Sheaf Hint?</summary>
+        <p id="level-hint"></p>
+      </details>
+    </section>
+
+    <!-- Main Two-Column Grid: Cell Complex Canvas + Stalk Assigner -->
+    <div class="puzzle-grid">
+      <!-- Left: Interactive SVG Cell Complex -->
+      <section class="canvas-panel" aria-labelledby="graph-heading">
+        <div class="panel-header">
+          <h3 id="graph-heading">Base Cell Complex (<span class="math">X</span>)</h3>
+          <span class="legend" aria-hidden="true">
+            <span class="legend-item"><i class="swatch swatch-pass"></i> Agree (0)</span>
+            <span class="legend-item"><i class="swatch swatch-tension"></i> Tension (δ⁰≠0)</span>
+          </span>
+        </div>
+
+        <div class="svg-wrapper">
+          <svg
+            id="sheaf-svg"
+            viewBox="0 0 480 310"
+            role="img"
+            aria-labelledby="svg-title svg-desc"
+          >
+            <title id="svg-title">Cellular Sheaf Syntactic Graph</title>
+            <desc id="svg-desc">
+              Interactive graph of word slots (0-cells) connected by grammatical and sandhi constraint edges (1-cells). Use the stalk controls to assign Sanskrit forms to each slot.
+            </desc>
+            <defs>
+              <marker
+                id="arrow-neutral"
+                viewBox="0 0 10 10"
+                refX="26"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+              </marker>
+              <marker
+                id="arrow-pass"
+                viewBox="0 0 10 10"
+                refX="26"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+              </marker>
+              <marker
+                id="arrow-tension"
+                viewBox="0 0 10 10"
+                refX="26"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c" />
+              </marker>
+            </defs>
+            <g id="svg-edges"></g>
+            <g id="svg-vertices"></g>
+          </svg>
+        </div>
+
+        <!-- Coboundary Diagnostics List -->
+        <div class="coboundary-box">
+          <h4>1-Cell Coboundary Diagnostics (<span class="math">δ⁰s</span>)</h4>
+          <ul id="edge-diagnostics" class="diagnostics-list" aria-live="polite"></ul>
+        </div>
+      </section>
+
+      <!-- Right: Stalk Sections per 0-Cell -->
+      <section class="stalks-panel" aria-labelledby="stalks-heading">
+        <div class="panel-header">
+          <h3 id="stalks-heading">Local Stalk Sections (<span class="math">ℱ(v)</span>)</h3>
+          <span id="section-counter" class="counter-pill">0 / 0 assigned</span>
+        </div>
+        <div id="stalks-container" class="stalks-container"></div>
+      </section>
+    </div>
+
+    <!-- Global Section Victory Banner (ARIA Live Region) -->
+    <section
+      id="victory-banner"
+      class="victory-banner hidden"
+      aria-live="assertive"
+      aria-atomic="true"
+    >
+      <div class="victory-header">
+        <span class="victory-badge">H⁰ Global Section Found (δ⁰s = 0)</span>
+        <h3>Harmonic Sanskrit Sentence Constructed!</h3>
+      </div>
+      <p class="victory-sanskrit" id="victory-devanagari" lang="sa"></p>
+      <p class="victory-iast" id="victory-iast" lang="sa-Latn"></p>
+      <p class="victory-translation" id="victory-translation"></p>
+      <p class="victory-takeaway" id="victory-takeaway"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Built with zero external dependencies · Accessible Devanagari &amp; IAST pedagogy ·
+      <a href="./README.md">Mathematical &amp; Linguistic Guide</a>
+    </p>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
